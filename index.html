@@ -33,7 +33,7 @@
   .barra{height:12px;background:var(--vermelho-claro);border-radius:999px;overflow:hidden;margin-bottom:18px}
   .barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
   .figura{background:linear-gradient(135deg,var(--verde-claro),#fff 50%,var(--vermelho-claro));border-radius:16px;margin-bottom:18px;padding:6px;border:3px solid var(--verde);overflow:hidden}
-  .figura img{display:block;width:100%;height:auto;border-radius:12px}
+  .figura img{display:block;width:100%;aspect-ratio:285/160;object-fit:cover;object-position:center top;border-radius:12px;background:#fff}
   .acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
   .resultado{margin-top:16px;padding:14px;border-radius:12px;background:#f9fafb;border:2px solid #e5e7eb}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
@@ -108,100 +108,100 @@
 const G = {quem:"Quem", acao:"Ação", compl:"Complemento"};
 
 const FIGURAS = [
-  { fig:"imagens/01.svg", exemplo:"A menina está comendo uma maçã.", grupos:[
+  { fig:"imagens/01.png", exemplo:"A menina está comendo uma maçã.", grupos:[
       [G.quem,["menina","garota","crianca"]],
       [G.acao,["comendo","come","comer","comeu"]],
       [G.compl,["maca","fruta"]] ]},
-  { fig:"imagens/02.svg", exemplo:"O menino está jogando bola.", grupos:[
+  { fig:"imagens/02.png", exemplo:"O menino está jogando bola.", grupos:[
       [G.quem,["menino","garoto","crianca"]],
       [G.acao,["jogando","joga","jogar","brincando","brinca","chutando","chuta"]],
       [G.compl,["bola","futebol"]] ]},
-  { fig:"imagens/03.svg", exemplo:"O cachorro está comendo um osso.", grupos:[
+  { fig:"imagens/03.png", exemplo:"O cachorro está com um osso na boca.", grupos:[
       [G.quem,["cachorro","cao","cachorrinho"]],
-      [G.acao,["comendo","come","roendo","roe","mordendo","morde"]],
+      [G.acao,["comendo","come","roendo","roe","mordendo","morde","segurando","segura","carregando","carrega","deitado","brincando","brinca"]],
       [G.compl,["osso"]] ]},
-  { fig:"imagens/04.svg", exemplo:"O gato está bebendo leite.", grupos:[
+  { fig:"imagens/04.png", exemplo:"O gato está bebendo leite.", grupos:[
       [G.quem,["gato","gatinho"]],
       [G.acao,["bebendo","bebe","tomando","toma"]],
-      [G.compl,["leite"]] ]},
-  { fig:"imagens/05.svg", exemplo:"A mulher está cozinhando uma sopa.", grupos:[
+      [G.compl,["leite","pote","tigela","vasilha","agua"]] ]},
+  { fig:"imagens/05.png", exemplo:"A mulher está cozinhando uma sopa.", grupos:[
       [G.quem,["mulher","cozinheira","senhora","mae","moca"]],
       [G.acao,["cozinhando","cozinha","preparando","prepara","fazendo","faz"]],
       [G.compl,["sopa","comida","panela","almoco","jantar"]] ]},
-  { fig:"imagens/06.svg", exemplo:"O médico está cuidando do paciente.", grupos:[
+  { fig:"imagens/06.png", exemplo:"O médico está examinando o menino.", grupos:[
       [G.quem,["medico","medica","doutor","doutora"]],
-      [G.acao,["cuidando","cuida","atendendo","atende","examinando","examina","ajudando","ajuda","trabalhando","trabalha"]] ]},
-  { fig:"imagens/07.svg", exemplo:"O pássaro está na árvore.", grupos:[
+      [G.acao,["cuidando","cuida","atendendo","atende","examinando","examina","ajudando","ajuda","trabalhando","trabalha","consultando","consulta","ouvindo","escutando","medindo","tratando","trata","vendo","olhando"]] ]},
+  { fig:"imagens/07.png", exemplo:"O pássaro está na árvore.", grupos:[
       [G.quem,["passaro","passarinho","ave"]],
       [G.compl,["arvore","galho","ninho"]] ]},
-  { fig:"imagens/08.svg", exemplo:"O carro está andando na estrada.", grupos:[
+  { fig:"imagens/08.png", exemplo:"O carro está andando na estrada.", grupos:[
       [G.quem,["carro","automovel"]],
       [G.acao,["andando","anda","correndo","corre","passando","passa","dirigindo"]],
       [G.compl,["estrada","rua","pista"]] ]},
-  { fig:"imagens/09.svg", exemplo:"A menina está com o guarda-chuva na chuva.", grupos:[
+  { fig:"imagens/09.png", exemplo:"A menina está com o guarda-chuva na chuva.", grupos:[
       [G.quem,["menina","garota","crianca"]],
       [G.acao,["chuva","chovendo","chove"]],
       [G.compl,["guarda","sombrinha"]] ]},
-  { fig:"imagens/10.svg", exemplo:"O homem está nadando na piscina.", grupos:[
+  { fig:"imagens/10.png", exemplo:"O menino está nadando na piscina.", grupos:[
       [G.quem,["homem","nadador","rapaz","menino","garoto"]],
       [G.acao,["nadando","nada","nadar"]],
       [G.compl,["piscina","agua","mar"]] ]},
-  { fig:"imagens/11.svg", exemplo:"O menino está lendo um livro.", grupos:[
+  { fig:"imagens/11.png", exemplo:"O menino está lendo um livro.", grupos:[
       [G.quem,["menino","garoto","crianca"]],
       [G.acao,["lendo","le","ler"]],
       [G.compl,["livro","historia"]] ]},
-  { fig:"imagens/12.svg", exemplo:"A menina está pintando um quadro.", grupos:[
+  { fig:"imagens/12.png", exemplo:"A menina está pintando uma flor.", grupos:[
       [G.quem,["menina","garota","crianca"]],
       [G.acao,["pintando","pinta","desenhando","desenha"]],
-      [G.compl,["quadro","desenho","tinta","pincel","arte"]] ]},
-  { fig:"imagens/13.svg", exemplo:"O agricultor está colhendo milho.", grupos:[
+      [G.compl,["quadro","desenho","tinta","pincel","arte","flor","tela","cavalete"]] ]},
+  { fig:"imagens/13.png", exemplo:"O agricultor está colhendo milho.", grupos:[
       [G.quem,["agricultor","fazendeiro","homem","senhor","lavrador"]],
       [G.acao,["colhendo","colhe","plantando","planta","trabalhando","trabalha"]],
       [G.compl,["milho","plantacao","horta","campo","fazenda","roca"]] ]},
-  { fig:"imagens/14.svg", exemplo:"O elefante está bebendo água.", grupos:[
+  { fig:"imagens/14.png", exemplo:"O elefante está jogando água com a tromba.", grupos:[
       [G.quem,["elefante"]],
-      [G.acao,["bebendo","bebe","tomando","toma","brincando","brinca","jogando","joga"]],
-      [G.compl,["agua"]] ]},
-  { fig:"imagens/15.svg", exemplo:"O ônibus está indo para a escola.", grupos:[
+      [G.acao,["bebendo","bebe","tomando","toma","brincando","brinca","jogando","joga","esguichando","esguicha","espirrando","espirra","soltando","solta","molhando","molha","lavando","lava","banho"]],
+      [G.compl,["agua","tromba","chuveiro"]] ]},
+  { fig:"imagens/15.png", exemplo:"O ônibus está indo para a escola.", grupos:[
       [G.quem,["onibus"]],
-      [G.compl,["escola","escolar","alunos","criancas","colegio"]] ]},
-  { fig:"imagens/16.svg", exemplo:"O bolo é da festa de aniversário.", grupos:[
+      [G.compl,["escola","escolar","alunos","criancas","colegio","estrada","rua","motorista"]] ]},
+  { fig:"imagens/16.png", exemplo:"O bolo é da festa de aniversário.", grupos:[
       [G.quem,["bolo"]],
       [G.compl,["aniversario","festa","parabens","comemorando","comemoracao"]] ]},
-  { fig:"imagens/17.svg", exemplo:"A mulher está trabalhando no computador.", grupos:[
+  { fig:"imagens/17.png", exemplo:"A mulher está trabalhando no computador.", grupos:[
       [G.quem,["mulher","menina","moca","garota"]],
       [G.acao,["trabalhando","trabalha","digitando","digita","usando","usa","estudando","estuda","mexendo","mexe"]],
       [G.compl,["computador","notebook","pc"]] ]},
-  { fig:"imagens/18.svg", exemplo:"O sol brilha na praia.", grupos:[
+  { fig:"imagens/18.png", exemplo:"O sol brilha na praia.", grupos:[
       [G.quem,["sol","dia"]],
       [G.compl,["praia","mar","areia","verao","ondas"]] ]},
-  { fig:"imagens/19.svg", exemplo:"O homem está pescando um peixe.", grupos:[
+  { fig:"imagens/19.png", exemplo:"O homem está pescando um peixe.", grupos:[
       [G.quem,["homem","pescador","senhor","rapaz","menino"]],
       [G.acao,["pescando","pesca","pescar"]],
       [G.compl,["peixe","rio","lago","vara"]] ]},
-  { fig:"imagens/20.svg", exemplo:"O menino está andando de bicicleta.", grupos:[
+  { fig:"imagens/20.png", exemplo:"O menino está andando de bicicleta.", grupos:[
       [G.quem,["menino","garoto","rapaz","homem","crianca"]],
       [G.acao,["andando","anda","pedalando","pedala","passeando","passeia"]],
       [G.compl,["bicicleta","bike"]] ]},
-  { fig:"imagens/21.svg", exemplo:"A criança está escovando os dentes.", grupos:[
+  { fig:"imagens/21.png", exemplo:"O menino está escovando os dentes.", grupos:[
       [G.quem,["crianca","menino","menina","garoto","garota"]],
       [G.acao,["escovando","escova","escovar","limpando","limpa"]],
-      [G.compl,["dentes","dente"]] ]},
-  { fig:"imagens/22.svg", exemplo:"O cavalo está comendo capim.", grupos:[
+      [G.compl,["dentes","dente","boca","escova","espuma"]] ]},
+  { fig:"imagens/22.png", exemplo:"O cavalo está comendo capim.", grupos:[
       [G.quem,["cavalo","egua"]],
       [G.acao,["comendo","come","pastando","pasta"]],
       [G.compl,["capim","grama","pasto","mato"]] ]},
-  { fig:"imagens/23.svg", exemplo:"O avião está voando no céu.", grupos:[
+  { fig:"imagens/23.png", exemplo:"O avião está voando no céu.", grupos:[
       [G.quem,["aviao"]],
       [G.compl,["voando","voa","ceu","nuvens","nuvem","alto"]] ]},
-  { fig:"imagens/24.svg", exemplo:"O músico está tocando violão.", grupos:[
+  { fig:"imagens/24.png", exemplo:"O músico está tocando violão.", grupos:[
       [G.quem,["musico","homem","menino","cantor","rapaz","rapper","artista"]],
       [G.acao,["tocando","toca","tocar","cantando","canta"]],
       [G.compl,["violao","guitarra","musica","instrumento"]] ]},
-  { fig:"imagens/25.svg", exemplo:"A mulher está fazendo compras no mercado.", grupos:[
+  { fig:"imagens/25.png", exemplo:"A mulher está fazendo compras no mercado.", grupos:[
       [G.quem,["mulher","mae","senhora","moca","cliente"]],
       [G.acao,["comprando","compra","fazendo","faz","passeando"]],
-      [G.compl,["mercado","supermercado","compras","carrinho","loja","feira","verduras"]] ]},
+      [G.compl,["mercado","supermercado","compras","carrinho","loja","feira","verduras","sacola","sacolas"]] ]},
 ];
 
 /* ============================================================
