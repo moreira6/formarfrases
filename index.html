@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte a Frase</title>
+<style>
+  :root{
+    --verde:#15803d; --verde-escuro:#14532d; --verde-claro:#dcfce7;
+    --vermelho:#dc2626; --vermelho-escuro:#991b1b; --vermelho-claro:#fee2e2;
+    --fundo:#f0fdf4; --texto:#1f2937;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--fundo);color:var(--texto);min-height:100vh}
+  header{background:linear-gradient(90deg,var(--verde-escuro),var(--verde));color:#fff;padding:16px 20px;border-bottom:6px solid var(--vermelho);text-align:center}
+  header h1{margin:0;font-size:1.6rem}
+  header p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+  main{max-width:680px;margin:24px auto;padding:0 16px}
+  .card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 6px 20px rgba(20,83,45,.15);border-top:5px solid var(--verde)}
+  .hidden{display:none}
+  label{font-weight:700;display:block;margin-bottom:8px}
+  input[type=text],textarea{width:100%;padding:12px;border:2px solid #bbf7d0;border-radius:12px;font-size:1.1rem;font-family:inherit}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--verde)}
+  textarea{resize:vertical;min-height:80px}
+  button{border:none;border-radius:12px;padding:12px 22px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .1s}
+  button:hover{transform:translateY(-1px)}
+  .btn-verde{background:var(--verde);color:#fff}
+  .btn-vermelho{background:var(--vermelho);color:#fff}
+  .btn-claro{background:#e5e7eb;color:#374151}
+  button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+  .pontos{background:var(--verde-claro);color:var(--verde-escuro);padding:4px 12px;border-radius:999px}
+  .barra{height:12px;background:var(--vermelho-claro);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+  .figura{background:linear-gradient(135deg,var(--verde-claro),#fff 50%,var(--vermelho-claro));border-radius:16px;margin-bottom:18px;padding:6px;border:3px solid var(--verde);overflow:hidden}
+  .figura img{display:block;width:100%;height:auto;border-radius:12px}
+  .acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .resultado{margin-top:16px;padding:14px;border-radius:12px;background:#f9fafb;border:2px solid #e5e7eb}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chip{padding:6px 12px;border-radius:999px;font-weight:700;font-size:.95rem}
+  .chip.ok{background:var(--verde-claro);color:var(--verde-escuro);border:2px solid var(--verde)}
+  .chip.falta{background:var(--vermelho-claro);color:var(--vermelho-escuro);border:2px solid var(--vermelho)}
+  .exemplo{font-style:italic;color:#4b5563;margin-top:8px}
+  .final{text-align:center}
+  .final .nota{font-size:3.2rem;font-weight:800;color:var(--verde)}
+  .final .pct{font-size:1.3rem;color:var(--vermelho);font-weight:700}
+  .lista{text-align:left;margin-top:18px;max-height:340px;overflow:auto;border-top:2px dashed #bbf7d0;padding-top:10px}
+  .lista div{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid #f3f4f6}
+  .lista .mini{width:64px;height:48px;border-radius:6px;object-fit:cover;flex:none}
+  .lista .p{margin-left:auto;font-weight:700}
+  .instrucao{background:var(--vermelho-claro);border-left:5px solid var(--vermelho);padding:10px 14px;border-radius:8px;margin:14px 0;font-size:.95rem}
+  @media print{header button,.acoes{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🟢 Monte a Frase 🔴</h1>
+  <p>Olhe a figura e escreva uma frase sobre ela</p>
+</header>
+
+<main>
+  <!-- TELA INICIAL -->
+  <section id="inicio" class="card">
+    <h2 style="margin-top:0;color:var(--verde-escuro)">Vamos começar!</h2>
+    <p>Você vai ver <strong>25 figuras</strong>. Para cada uma, escreva uma frase dizendo <strong>quem</strong> está na figura, <strong>o que está fazendo</strong> e <strong>onde ou com o quê</strong>.</p>
+    <div class="instrucao">Exemplo: figura de uma menina comendo uma maçã → <em>"A menina está comendo uma maçã."</em></div>
+    <div class="acoes"><button class="btn-verde" id="btnComecar">Começar ▶</button></div>
+  </section>
+
+  <!-- TELA DO JOGO -->
+  <section id="jogo" class="card hidden">
+    <div class="topo">
+      <span id="contador">Figura 1 de 25</span>
+      <span class="pontos" id="placar">0 pontos</span>
+    </div>
+    <div class="barra"><div id="progresso"></div></div>
+    <div class="figura"><img id="figura" alt="Figura da atividade" src=""></div>
+    <label for="resposta">Escreva sua frase:</label>
+    <textarea id="resposta" placeholder="Ex.: A menina está comendo uma maçã."></textarea>
+    <div class="acoes">
+      <button class="btn-verde" id="btnCorrigir">Corrigir ✔</button>
+      <button class="btn-vermelho hidden" id="btnProxima">Próxima ▶</button>
+    </div>
+    <div id="resultado" class="resultado hidden"></div>
+  </section>
+
+  <!-- TELA FINAL -->
+  <section id="fim" class="card final hidden">
+    <h2 style="margin-top:0;color:var(--verde-escuro)" id="parabens"></h2>
+    <div class="nota" id="notaFinal"></div>
+    <div class="pct" id="pctFinal"></div>
+    <p id="mensagemFinal"></p>
+    <div class="lista" id="lista"></div>
+    <div class="acoes" style="justify-content:center">
+      <button class="btn-verde" onclick="window.print()">🖨️ Imprimir resultado</button>
+      <button class="btn-vermelho" id="btnRefazer">🔄 Refazer</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   FIGURAS E PALAVRAS-CHAVE  (o professor pode editar aqui)
+   Cada figura tem "grupos". Cada grupo vale 1 ponto se o aluno
+   escrever QUALQUER uma das palavras da lista.
+   Acentos e maiúsculas não importam.
+   ============================================================ */
+const G = {quem:"Quem", acao:"Ação", compl:"Complemento"};
+
+const FIGURAS = [
+  { fig:"imagens/01.svg", exemplo:"A menina está comendo uma maçã.", grupos:[
+      [G.quem,["menina","garota","crianca"]],
+      [G.acao,["comendo","come","comer","comeu"]],
+      [G.compl,["maca","fruta"]] ]},
+  { fig:"imagens/02.svg", exemplo:"O menino está jogando bola.", grupos:[
+      [G.quem,["menino","garoto","crianca"]],
+      [G.acao,["jogando","joga","jogar","brincando","brinca","chutando","chuta"]],
+      [G.compl,["bola","futebol"]] ]},
+  { fig:"imagens/03.svg", exemplo:"O cachorro está comendo um osso.", grupos:[
+      [G.quem,["cachorro","cao","cachorrinho"]],
+      [G.acao,["comendo","come","roendo","roe","mordendo","morde"]],
+      [G.compl,["osso"]] ]},
+  { fig:"imagens/04.svg", exemplo:"O gato está bebendo leite.", grupos:[
+      [G.quem,["gato","gatinho"]],
+      [G.acao,["bebendo","bebe","tomando","toma"]],
+      [G.compl,["leite"]] ]},
+  { fig:"imagens/05.svg", exemplo:"A mulher está cozinhando uma sopa.", grupos:[
+      [G.quem,["mulher","cozinheira","senhora","mae","moca"]],
+      [G.acao,["cozinhando","cozinha","preparando","prepara","fazendo","faz"]],
+      [G.compl,["sopa","comida","panela","almoco","jantar"]] ]},
+  { fig:"imagens/06.svg", exemplo:"O médico está cuidando do paciente.", grupos:[
+      [G.quem,["medico","medica","doutor","doutora"]],
+      [G.acao,["cuidando","cuida","atendendo","atende","examinando","examina","ajudando","ajuda","trabalhando","trabalha"]] ]},
+  { fig:"imagens/07.svg", exemplo:"O pássaro está na árvore.", grupos:[
+      [G.quem,["passaro","passarinho","ave"]],
+      [G.compl,["arvore","galho","ninho"]] ]},
+  { fig:"imagens/08.svg", exemplo:"O carro está andando na estrada.", grupos:[
+      [G.quem,["carro","automovel"]],
+      [G.acao,["andando","anda","correndo","corre","passando","passa","dirigindo"]],
+      [G.compl,["estrada","rua","pista"]] ]},
+  { fig:"imagens/09.svg", exemplo:"A menina está com o guarda-chuva na chuva.", grupos:[
+      [G.quem,["menina","garota","crianca"]],
+      [G.acao,["chuva","chovendo","chove"]],
+      [G.compl,["guarda","sombrinha"]] ]},
+  { fig:"imagens/10.svg", exemplo:"O homem está nadando na piscina.", grupos:[
+      [G.quem,["homem","nadador","rapaz","menino","garoto"]],
+      [G.acao,["nadando","nada","nadar"]],
+      [G.compl,["piscina","agua","mar"]] ]},
+  { fig:"imagens/11.svg", exemplo:"O menino está lendo um livro.", grupos:[
+      [G.quem,["menino","garoto","crianca"]],
+      [G.acao,["lendo","le","ler"]],
+      [G.compl,["livro","historia"]] ]},
+  { fig:"imagens/12.svg", exemplo:"A menina está pintando um quadro.", grupos:[
+      [G.quem,["menina","garota","crianca"]],
+      [G.acao,["pintando","pinta","desenhando","desenha"]],
+      [G.compl,["quadro","desenho","tinta","pincel","arte"]] ]},
+  { fig:"imagens/13.svg", exemplo:"O agricultor está colhendo milho.", grupos:[
+      [G.quem,["agricultor","fazendeiro","homem","senhor","lavrador"]],
+      [G.acao,["colhendo","colhe","plantando","planta","trabalhando","trabalha"]],
+      [G.compl,["milho","plantacao","horta","campo","fazenda","roca"]] ]},
+  { fig:"imagens/14.svg", exemplo:"O elefante está bebendo água.", grupos:[
+      [G.quem,["elefante"]],
+      [G.acao,["bebendo","bebe","tomando","toma","brincando","brinca","jogando","joga"]],
+      [G.compl,["agua"]] ]},
+  { fig:"imagens/15.svg", exemplo:"O ônibus está indo para a escola.", grupos:[
+      [G.quem,["onibus"]],
+      [G.compl,["escola","escolar","alunos","criancas","colegio"]] ]},
+  { fig:"imagens/16.svg", exemplo:"O bolo é da festa de aniversário.", grupos:[
+      [G.quem,["bolo"]],
+      [G.compl,["aniversario","festa","parabens","comemorando","comemoracao"]] ]},
+  { fig:"imagens/17.svg", exemplo:"A mulher está trabalhando no computador.", grupos:[
+      [G.quem,["mulher","menina","moca","garota"]],
+      [G.acao,["trabalhando","trabalha","digitando","digita","usando","usa","estudando","estuda","mexendo","mexe"]],
+      [G.compl,["computador","notebook","pc"]] ]},
+  { fig:"imagens/18.svg", exemplo:"O sol brilha na praia.", grupos:[
+      [G.quem,["sol","dia"]],
+      [G.compl,["praia","mar","areia","verao","ondas"]] ]},
+  { fig:"imagens/19.svg", exemplo:"O homem está pescando um peixe.", grupos:[
+      [G.quem,["homem","pescador","senhor","rapaz","menino"]],
+      [G.acao,["pescando","pesca","pescar"]],
+      [G.compl,["peixe","rio","lago","vara"]] ]},
+  { fig:"imagens/20.svg", exemplo:"O menino está andando de bicicleta.", grupos:[
+      [G.quem,["menino","garoto","rapaz","homem","crianca"]],
+      [G.acao,["andando","anda","pedalando","pedala","passeando","passeia"]],
+      [G.compl,["bicicleta","bike"]] ]},
+  { fig:"imagens/21.svg", exemplo:"A criança está escovando os dentes.", grupos:[
+      [G.quem,["crianca","menino","menina","garoto","garota"]],
+      [G.acao,["escovando","escova","escovar","limpando","limpa"]],
+      [G.compl,["dentes","dente"]] ]},
+  { fig:"imagens/22.svg", exemplo:"O cavalo está comendo capim.", grupos:[
+      [G.quem,["cavalo","egua"]],
+      [G.acao,["comendo","come","pastando","pasta"]],
+      [G.compl,["capim","grama","pasto","mato"]] ]},
+  { fig:"imagens/23.svg", exemplo:"O avião está voando no céu.", grupos:[
+      [G.quem,["aviao"]],
+      [G.compl,["voando","voa","ceu","nuvens","nuvem","alto"]] ]},
+  { fig:"imagens/24.svg", exemplo:"O músico está tocando violão.", grupos:[
+      [G.quem,["musico","homem","menino","cantor","rapaz","rapper","artista"]],
+      [G.acao,["tocando","toca","tocar","cantando","canta"]],
+      [G.compl,["violao","guitarra","musica","instrumento"]] ]},
+  { fig:"imagens/25.svg", exemplo:"A mulher está fazendo compras no mercado.", grupos:[
+      [G.quem,["mulher","mae","senhora","moca","cliente"]],
+      [G.acao,["comprando","compra","fazendo","faz","passeando"]],
+      [G.compl,["mercado","supermercado","compras","carrinho","loja","feira","verduras"]] ]},
+];
+
+/* ============================================================
+   LÓGICA
+   ============================================================ */
+const $ = id => document.getElementById(id);
+let atual = 0, total = 0, resultados = [];
+const maxPontos = FIGURAS.reduce((s,f)=>s+f.grupos.length,0);
+
+function normalizar(t){
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+          .replace(/[^a-z\s]/g," ").split(/\s+/).filter(Boolean);
+}
+function bateu(tokens, palavra){
+  return tokens.some(t => t === palavra || (palavra.length >= 4 && t.startsWith(palavra)));
+}
+function corrigir(texto, f){
+  const tokens = normalizar(texto);
+  return f.grupos.map(([rotulo, lista]) => ({
+    rotulo, achou: lista.some(p => bateu(tokens, p))
+  }));
+}
+
+function mostrar(id){
+  ["inicio","jogo","fim"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0,0);
+}
+
+function carregar(){
+  const f = FIGURAS[atual];
+  $("contador").textContent = `Figura ${atual+1} de ${FIGURAS.length}`;
+  $("placar").textContent = `${total} ${total===1?"ponto":"pontos"}`;
+  $("progresso").style.width = (atual/FIGURAS.length*100)+"%";
+  $("figura").src = f.fig; $("figura").alt = "Figura " + (atual+1);
+  $("resposta").value = "";
+  $("resposta").disabled = false;
+  $("resultado").classList.add("hidden");
+  $("btnCorrigir").classList.remove("hidden");
+  $("btnProxima").classList.add("hidden");
+  $("btnProxima").textContent = atual === FIGURAS.length-1 ? "Ver resultado 🏁" : "Próxima ▶";
+  $("resposta").focus();
+}
+
+function aoCorrigir(){
+  const texto = $("resposta").value.trim();
+  if(!texto){ $("resposta").focus(); return; }
+  const f = FIGURAS[atual];
+  const itens = corrigir(texto, f);
+  const pts = itens.filter(i=>i.achou).length;
+  total += pts;
+  resultados.push({fig:f.fig, pts, max:f.grupos.length, texto});
+  $("placar").textContent = `${total} ${total===1?"ponto":"pontos"}`;
+  $("resposta").disabled = true;
+
+  const msg = pts === f.grupos.length ? "🎉 Perfeito!" : pts > 0 ? "👍 Quase lá!" : "💪 Tente na próxima!";
+  $("resultado").innerHTML =
+    `<strong>${msg} Você ganhou ${pts} de ${f.grupos.length} ${f.grupos.length===1?"ponto":"pontos"}.</strong>` +
+    `<div class="chips">` +
+    itens.map(i=>`<span class="chip ${i.achou?"ok":"falta"}">${i.achou?"✔":"✘"} ${i.rotulo}</span>`).join("") +
+    `</div><div class="exemplo">Sugestão: ${f.exemplo}</div>`;
+  $("resultado").classList.remove("hidden");
+  $("btnCorrigir").classList.add("hidden");
+  $("btnProxima").classList.remove("hidden");
+  $("btnProxima").focus();
+}
+
+function proxima(){
+  atual++;
+  if(atual >= FIGURAS.length) return finalizar();
+  carregar();
+}
+
+function finalizar(){
+  const pct = Math.round(total/maxPontos*100);
+  $("parabens").textContent = "Parabéns! 🎓";
+  $("notaFinal").textContent = `${total} / ${maxPontos} pontos`;
+  $("pctFinal").textContent = `${pct}% de acerto`;
+  $("mensagemFinal").textContent =
+    pct >= 80 ? "Excelente trabalho! Você montou ótimas frases! 🌟" :
+    pct >= 50 ? "Muito bem! Continue praticando! 👏" :
+                "Bom esforço! Tente de novo e use quem, ação e complemento. 💪";
+  $("lista").innerHTML = resultados.map((r,i)=>
+    `<div><span>${i+1}.</span><img class="mini" src="${r.fig}" alt=""><span>${r.texto.replace(/</g,"&lt;")}</span><span class="p" style="color:${r.pts===r.max?'var(--verde)':'var(--vermelho)'}">${r.pts}/${r.max}</span></div>`
+  ).join("");
+  $("progresso").style.width = "100%";
+  mostrar("fim");
+}
+
+function comecar(){
+  atual = 0; total = 0; resultados = [];
+  mostrar("jogo"); carregar();
+}
+
+$("btnComecar").onclick = comecar;
+$("btnCorrigir").onclick = aoCorrigir;
+$("btnProxima").onclick = proxima;
+$("btnRefazer").onclick = () => { mostrar("inicio"); };
+$("resposta").addEventListener("keydown", e => {
+  if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); if(!$("btnCorrigir").classList.contains("hidden")) aoCorrigir(); }
+});
+</script>
+</body>
+</html>
